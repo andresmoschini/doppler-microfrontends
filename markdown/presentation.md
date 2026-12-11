@@ -14,7 +14,7 @@ layout: false
 ]
 
 .right-column[
-Tal vez me recuerden de presentaciones cómo
+Tal vez me recuerden de presentaciones como
 
 * [_Eso_ que estuvo haciendo el equipo de tecnología de Doppler en 2018](https://andresmoschini.github.io/doppler-it-2018/#p1)
 
@@ -29,7 +29,7 @@ layout: false
 
 ???
 
-Empezamos en 2018 y nos queda mucho camino que recorrer, recordemos por que lo estamos haciendo.
+Empezamos en 2018 y nos queda mucho camino que recorrer, recordemos por qué lo estamos haciendo.
 
 --
 
@@ -165,7 +165,7 @@ layout: false
 
 ???
 
-I. Un código base sobre el que hacer el control de versiones y multiples despliegues (1 repo <-> 1 app, o comparten código)
+I. Un código base sobre el que hacer el control de versiones y múltiples despliegues (1 repo <-> 1 app, o comparten código)
 
 II. Declarar y aislar explícitamente las dependencias (Por ahora, en general estamos tratando de no tener nuestras propias librerías, y duplicar código o que se usen a nivel servicio)
 
@@ -216,9 +216,9 @@ Desde entonces, logramos crear mini-APIs (algunos micro-servicios
 y otros no porque depende de la DB), todas dockerizadas, con CI/CD, tests unitarios y bastante desacopladas.
 
 _En este gráfico no se ven detalles del DMS y de algunos servicios que trabajan
-en background cómo el EAV. Esos servicios también están dockerizados y con CI/CD._
+en background como el EAV. Esos servicios también están dockerizados y con CI/CD._
 
-**Importante:** También esta la librería de UI, que la empezamos
+**Importante:** También está la librería de UI, que la empezamos
 para la WebApp pero se está usando también en Doppler, Sitios 
 Editores
 
@@ -317,12 +317,12 @@ name: temas
 layout: false
 ## Temas
 
-* ¿Aplica Twelve Factos aquí?
+* ¿Aplica Twelve Factors aquí?
 * Hashes y Cache
 * Manifests y Loader
 * CI/CD y Versiones
 * _"Micro-webapps"_ y Ruteo
-* Multiples micro-frontends corriendo juntos
+* Múltiples micro-frontends corriendo juntos
 * Ejemplo completo
 
 ???
@@ -331,7 +331,7 @@ Proponer conversación sobre *12-factors*. Muchos puntos no aplican porque corre
 
 En el punto del manifest vamos a ver lo de configuraciones.
 
-En el punto de "multiples..." vamos a ver una contradicción.
+En el punto de "múltiples..." vamos a ver una contradicción.
 
 En el punto del ruteo vamos a ver el equivalente de los puertos.
 
@@ -342,7 +342,7 @@ name: hashes-cache
 layout: false
 ## Hashes y Cache
 
-* ¿Que son y para que sirven esos molestos sufijos que se agregan a los nombres de archivos en el builds?
+* ¿Qué son y para qué sirven esos molestos sufijos que se agregan a los nombres de archivos en el build?
 
   Por ejemplo `main.d6c28435.js`
 
@@ -357,7 +357,7 @@ layout: false
 
 1. Build genera nombres de archivos con hash
 
-2. Build genera un `asset-manifest-{version}.json` con referencias a eso archivos
+2. Build genera un `asset-manifest-{version}.json` con referencias a esos archivos
 
   Nosotros usamos `asset-manifest-v1.json` para producción, `asset-manifest-main.json` para QA y `asset-manifest-INT`
 
@@ -390,7 +390,7 @@ name: ci-cd
 layout: false
 ## CI/CD y Versiones
 
-Es similar a [lo que ya hacemos con los micro-servicios](https://github.com/MakingSense/doppler-forms/blob/master/README.md#continuous-deployment-to-test-and-production-environments), pero subiendo archivos con hash y manifests en lugar de imágenes de Docker.
+Es similar a lo que ya hacemos con los micro-servicios, pero subiendo archivos con hash y manifests en lugar de imágenes de Docker.
 
 .image-scaled[![Version.txt](version-txt.png)]
 
@@ -399,15 +399,15 @@ name: routing
 layout: false
 ## _"Micro-webapps"_ y Ruteo
 
-* Traefik rutea al mismo HTML todas las rutas en un domínio con determinado prefijo ([ver configuración](https://github.com/MakingSense/doppler-swarm/blob/master/webapps-stack/docker-compose.yml#L44)).
+* Traefik rutea al mismo HTML todas las rutas en un dominio con determinado prefijo.
 
   Por ejemplo `https://app.fromdoppler.com/editors/...`
 
-* En el caso de Editors WebApp usamos React Router, por lo que tenemos que definir el basename ([ver ccódigo](https://github.com/FromDoppler/doppler-editors-webapp/blob/30241f739bce1e11e5c122348437590b38a4490a/src/index.tsx#L26)), es el prefijo de las URLs de la app, sin incluir el dominio.
+* En el caso de Editors WebApp usamos React Router, por lo que tenemos que definir el basename, es el prefijo de las URLs de la app, sin incluir el dominio.
 
   Por ejemplo `editors`
 
-* Con React Router se utiliza el componente `<Link>` para los links internos y `<a href>` para los demás ([ver código](https://github.com/FromDoppler/doppler-editors-webapp/blob/30241f739bce1e11e5c122348437590b38a4490a/src/components/Main.tsx#L27-L28)).
+* Con React Router se utiliza el componente `<Link>` para los links internos y `<a href>` para los demás.
 
   Por ejemplo:
 
@@ -417,7 +417,7 @@ layout: false
   <!-- https://app.fromdoppler.com/editors/templates/1 -->
   <Link to="/templates/1">Template 1</Link>
 
-  <!-- Página manejada por al WebApp de Doppler -->
+  <!-- Página manejada por la WebApp de Doppler -->
   <!-- Navegación real manejada por el browser -->
   <!-- https://app.fromdoppler.com/login -->
   <a href="/login">Login</a>
@@ -426,7 +426,7 @@ layout: false
 ---
 name: multiples-frontend
 layout: false
-## Multiples micro-frontends corriendo juntos
+## Múltiples micro-frontends corriendo juntos
 
 ### Ejemplos de _Micro-WebApps_
 
